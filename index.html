@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TecnoFuturo Blog — Tecnologías Emergentes TIC</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f3;
+    --card: #ffffff;
+    --border: #e2e0da;
+    --border2: #c8c5be;
+    --text: #1a1916;
+    --text2: #4a4844;
+    --text3: #8a8780;
+    --accent: #2563eb;
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.75; font-size:16px; }
+
+  nav {
+    position:sticky; top:0; z-index:100;
+    background:rgba(247,246,243,0.96); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+    padding:0 2rem; display:flex; align-items:center; justify-content:space-between; height:60px;
+  }
+  .nav-logo { font-family:'DM Serif Display',serif; font-size:1.3rem; color:var(--text); letter-spacing:-.5px; }
+  .nav-links { display:flex; gap:1.5rem; }
+  .nav-links a { color:var(--text3); text-decoration:none; font-size:13px; font-weight:500; transition:color .15s; cursor:pointer; }
+  .nav-links a:hover { color:var(--accent); }
+
+  .hero { max-width:780px; margin:0 auto; padding:6rem 2rem 4rem; text-align:center; }
+  .hero-tag {
+    display:inline-block; background:#eef2ff; color:var(--accent);
+    border:1px solid #c7d2fe; border-radius:99px;
+    padding:5px 14px; font-size:12px; font-weight:500; margin-bottom:1.75rem;
+  }
+  .hero h1 {
+    font-family:'DM Serif Display',serif;
+    font-size:clamp(2.4rem,5vw,4rem); line-height:1.1; letter-spacing:-1.5px; margin-bottom:1.25rem;
+  }
+  .hero h1 em { font-style:italic; color:var(--accent); }
+  .hero-sub { font-size:1rem; color:var(--text2); max-width:520px; margin:0 auto 2.5rem; font-weight:300; }
+  .hero-btns { display:flex; gap:.75rem; flex-wrap:wrap; justify-content:center; }
+
+  /* Buttons — clickable, have hover */
+  .btn-primary {
+    background:var(--text); color:#fff; border:none; padding:11px 24px; border-radius:99px;
+    font-size:14px; font-weight:500; cursor:pointer; text-decoration:none;
+    transition:opacity .15s; display:inline-flex; align-items:center; gap:6px;
+    font-family:'DM Sans',sans-serif;
+  }
+  .btn-primary:hover { opacity:.78; }
+  .btn-secondary {
+    background:transparent; color:var(--text2); border:1px solid var(--border2);
+    padding:11px 24px; border-radius:99px; font-size:14px; font-weight:500; cursor:pointer;
+    text-decoration:none; transition:border-color .15s,color .15s;
+    display:inline-flex; align-items:center; gap:6px; font-family:'DM Sans',sans-serif;
+  }
+  .btn-secondary:hover { border-color:var(--text2); color:var(--text); }
+
+  section { padding:4.5rem 2rem; max-width:1060px; margin:0 auto; }
+  .section-tag { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:1.5px; color:var(--text3); margin-bottom:.75rem; display:block; }
+  section h2 { font-family:'DM Serif Display',serif; font-size:clamp(1.7rem,3vw,2.4rem); line-height:1.15; letter-spacing:-.8px; margin-bottom:1rem; }
+  section h2 em { font-style:italic; color:var(--accent); }
+  .lead { font-size:1rem; color:var(--text2); max-width:660px; margin-bottom:2.5rem; font-weight:300; }
+  .divider { border:none; border-top:1px solid var(--border); margin:0; }
+
+  /* Static content boxes — no hover, no cursor change */
+  .def-box {
+    background:var(--card); border:1px solid var(--border); border-left:3px solid var(--accent);
+    border-radius:var(--radius); padding:1.75rem 2rem; margin-bottom:1.25rem;
+  }
+  .def-box p { color:var(--text2); margin-bottom:.65rem; font-size:15px; }
+  .def-box p:last-child { margin-bottom:0; }
+  .def-box .cite { font-size:12px; color:var(--text3); margin-top:.75rem; }
+
+  .tech-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(188px,1fr)); gap:.875rem; margin-top:1.5rem; }
+  .tech-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem; }
+  .tech-card .icon { font-size:1.6rem; margin-bottom:.6rem; }
+  .tech-card h3 { font-size:13px; font-weight:500; margin-bottom:.3rem; }
+  .tech-card p { font-size:12px; color:var(--text3); line-height:1.5; }
+  .tech-num { font-family:'DM Serif Display',serif; font-size:1.5rem; color:var(--border2); display:block; margin-bottom:.4rem; }
+
+  .char-list { display:flex; flex-direction:column; gap:.75rem; }
+  .char-item {
+    display:flex; gap:1rem; align-items:flex-start;
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.25rem 1.5rem;
+  }
+  .char-dot { width:32px; height:32px; border-radius:50%; background:#eef2ff; display:flex; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; margin-top:2px; }
+  .char-item h3 { font-size:14px; font-weight:500; margin-bottom:.3rem; }
+  .char-item p { font-size:13px; color:var(--text2); }
+
+  .fields-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:1rem; margin-top:1.5rem; }
+  .field-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; }
+  .field-card .fi { font-size:1.8rem; margin-bottom:.75rem; }
+  .field-card h3 { font-size:14px; font-weight:500; margin-bottom:.4rem; }
+  .field-card p { font-size:12px; color:var(--text2); line-height:1.55; }
+
+  .diff-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(228px,1fr)); gap:1rem; margin-top:1.5rem; }
+  .diff-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:1.75rem; }
+  .diff-label { display:inline-block; font-size:10px; font-weight:500; text-transform:uppercase; letter-spacing:1px; border-radius:99px; padding:3px 10px; margin-bottom:.875rem; background:#f0f0ee; color:var(--text3); }
+  .diff-card h3 { font-size:15px; font-weight:500; margin-bottom:.6rem; }
+  .diff-card p { font-size:13px; color:var(--text2); margin-bottom:.6rem; }
+  .diff-card .eg { font-size:11px; color:var(--text3); border-top:1px solid var(--border); padding-top:.65rem; }
+
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  thead tr { background:var(--card); border-bottom:1px solid var(--border); }
+  th { padding:11px 14px; text-align:left; font-weight:500; color:var(--text3); }
+  td { padding:9px 14px; color:var(--text2); border-bottom:1px solid var(--border); }
+
+  .essay-wrap { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:2.5rem; max-width:760px; }
+  .essay-title { font-family:'DM Serif Display',serif; font-size:1.45rem; letter-spacing:-.4px; margin-bottom:.4rem; }
+  .essay-meta { font-size:12px; color:var(--text3); margin-bottom:1.75rem; padding-bottom:1.25rem; border-bottom:1px solid var(--border); }
+  .essay-wrap p { font-size:14px; color:var(--text2); margin-bottom:1.1rem; text-align:justify; }
+  .pros-cons { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.75rem 0; }
+  .pros-box { background:#f0fdf4; border:1px solid #bbf7d0; border-radius:var(--radius-sm); padding:1.25rem; }
+  .cons-box { background:#fef2f2; border:1px solid #fecaca; border-radius:var(--radius-sm); padding:1.25rem; }
+  .pros-box h4 { color:#166534; font-size:13px; font-weight:500; margin-bottom:.6rem; }
+  .cons-box h4 { color:#991b1b; font-size:13px; font-weight:500; margin-bottom:.6rem; }
+  .pros-box li,.cons-box li { font-size:13px; color:var(--text2); margin-bottom:.35rem; margin-left:1rem; }
+
+  .case-wrap { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:2.5rem; }
+  .case-badge { display:inline-block; background:#eef2ff; color:var(--accent); border:1px solid #c7d2fe; border-radius:99px; font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.6px; padding:4px 12px; margin-bottom:1.25rem; }
+  .case-wrap h3 { font-family:'DM Serif Display',serif; font-size:1.6rem; letter-spacing:-.4px; margin-bottom:.4rem; }
+  .case-wrap .sub { color:var(--text3); font-size:13px; margin-bottom:1.75rem; }
+  .case-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:.875rem; margin:1.75rem 0; }
+  .case-stat { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:1.1rem; text-align:center; }
+  .case-stat .num { font-family:'DM Serif Display',serif; font-size:1.8rem; color:var(--accent); }
+  .case-stat .lbl { font-size:11px; color:var(--text3); margin-top:3px; }
+  .case-body p { font-size:14px; color:var(--text2); line-height:1.75; margin-bottom:.875rem; }
+
+  /* QUIZ */
+  .quiz-wrap { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+  .quiz-header { background:var(--bg); border-bottom:1px solid var(--border); padding:1.25rem 1.75rem; display:flex; justify-content:space-between; align-items:center; }
+  .quiz-header h3 { font-size:15px; font-weight:500; }
+  .quiz-progress { font-size:12px; color:var(--text3); }
+  .quiz-body { padding:1.75rem; }
+  .quiz-q { font-size:15px; margin-bottom:1.25rem; color:var(--text); line-height:1.6; }
+  .quiz-opts { display:flex; flex-direction:column; gap:.6rem; }
+  /* Quiz options ARE interactive — they have hover */
+  .quiz-opt {
+    background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm);
+    padding:11px 14px; font-size:14px; cursor:pointer;
+    transition:border-color .15s,background .15s;
+    text-align:left; color:var(--text); font-family:'DM Sans',sans-serif;
+  }
+  .quiz-opt:not(:disabled):hover { border-color:var(--accent); background:#eef2ff; }
+  .quiz-opt.correct { border-color:#16a34a; background:#f0fdf4; color:#166534; }
+  .quiz-opt.wrong { border-color:#dc2626; background:#fef2f2; color:#991b1b; }
+  .quiz-opt:disabled { cursor:default; }
+  .quiz-feedback { margin-top:1rem; font-size:13px; min-height:18px; color:var(--text2); }
+  .quiz-next {
+    margin-top:1rem; background:var(--text); color:#fff; border:none;
+    padding:9px 22px; border-radius:99px; font-size:13px; font-weight:500;
+    cursor:pointer; display:none; font-family:'DM Sans',sans-serif; transition:opacity .15s;
+  }
+  .quiz-next:hover { opacity:.78; }
+  .quiz-score { text-align:center; padding:2.5rem; }
+  .score-num { font-family:'DM Serif Display',serif; font-size:3.5rem; color:var(--accent); }
+
+  .refs-list { display:flex; flex-direction:column; gap:.6rem; }
+  .ref-item { background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:.875rem 1.25rem; font-size:13px; color:var(--text2); line-height:1.65; }
+  .ref-item span { color:var(--text3); font-size:11px; display:block; margin-top:2px; }
+
+  footer { border-top:1px solid var(--border); padding:2.5rem 2rem; max-width:1060px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; }
+  footer p { font-size:13px; color:var(--text3); }
+
+  @media(max-width:700px){
+    .nav-links { display:none; }
+    .pros-cons,.case-stats { grid-template-columns:1fr; }
+    .diff-grid,.fields-grid,.tech-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:450px){
+    .diff-grid,.fields-grid,.tech-grid { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">TecnoFuturo</div>
+  <div class="nav-links">
+    <a href="#que-son">¿Qué son?</a>
+    <a href="#cuales">Las más usadas</a>
+    <a href="#caracteristicas">Características</a>
+    <a href="#campos">Campos</a>
+    <a href="#diferencias">Diferencias</a>
+    <a href="#ensayo">Ensayo</a>
+    <a href="#caso">Caso de éxito</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#referencias">Referencias</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Blog Académico Colaborativo · Actividad 4</div>
+  <h1>Tecnologías<br><em>Emergentes</em> TIC</h1>
+  <p class="hero-sub">Explorando las innovaciones que están transformando industrias, organizaciones y la sociedad en el siglo XXI.</p>
+  <div class="hero-btns">
+    <a href="#que-son" class="btn-primary">Explorar blog ↓</a>
+    <a href="#quiz" class="btn-secondary">Quiz interactivo →</a>
+  </div>
+</div>
+<hr class="divider">
+
+<section id="que-son">
+  <span class="section-tag">Sección 01</span>
+  <h2>¿Qué son las Tecnologías <em>Emergentes</em>?</h2>
+  <p class="lead">Un concepto en constante evolución que define el horizonte tecnológico de nuestro tiempo.</p>
+  <div class="def-box">
+    <p>Las tecnologías emergentes son aquellas innovaciones técnicas o científicas que se encuentran en proceso de desarrollo, implementación o adopción masiva, y que tienen el potencial de transformar significativamente sectores productivos, sociales o culturales. Estas tecnologías no son necesariamente completamente nuevas; pueden ser tecnologías existentes que alcanzan un umbral de madurez o combinación que genera un impacto disruptivo.</p>
+    <p>Según Rotolo et al. (2015), las tecnologías emergentes se caracterizan por cinco atributos clave: novedad radical, crecimiento relativamente rápido, coherencia, impacto prominente y cierta incertidumbre y ambigüedad.</p>
+    <p class="cite">Rotolo, D., Hicks, D., & Martin, B. R. (2015). What is an emerging technology? Research Policy, 44(10), 1827–1843. https://doi.org/10.1016/j.respol.2015.06.006</p>
+  </div>
+  <div class="def-box">
+    <p>El Gartner Hype Cycle es una herramienta ampliamente utilizada para visualizar la madurez y adopción de tecnologías emergentes. Identifica cinco fases: disparador de innovación, pico de expectativas infladas, abismo de desilusión, pendiente de iluminación y meseta de productividad. Comprender en qué fase se encuentra una tecnología es esencial para la toma de decisiones organizacionales.</p>
+    <p class="cite">Gartner, Inc. (2024). Gartner Hype Cycle Research Methodology. https://www.gartner.com/en/research/methodologies/gartner-hype-cycle</p>
+  </div>
+</section>
+<hr class="divider">
+
+<section id="cuales">
+  <span class="section-tag">Sección 02</span>
+  <h2>10 Tecnologías Emergentes más usadas en <em>empresas</em></h2>
+  <p class="lead">Las organizaciones líderes están adoptando estas tecnologías para mejorar su competitividad y eficiencia operativa.</p>
+  <div class="tech-grid">
+    <div class="tech-card"><span class="tech-num">01</span><div class="icon">🤖</div><h3>Inteligencia Artificial Generativa</h3><p>Modelos como GPT-4, Gemini y Claude aplicados en atención al cliente, creación de código y análisis de datos.</p></div>
+    <div class="tech-card"><span class="tech-num">02</span><div class="icon">☁️</div><h3>Computación en la Nube</h3><p>Servicios como AWS, Azure y Google Cloud que permiten escalar infraestructura bajo demanda.</p></div>
+    <div class="tech-card"><span class="tech-num">03</span><div class="icon">🔗</div><h3>Internet de las Cosas (IoT)</h3><p>Dispositivos conectados que recopilan datos en tiempo real para optimizar cadenas de suministro y manufactura.</p></div>
+    <div class="tech-card"><span class="tech-num">04</span><div class="icon">🧬</div><h3>Big Data y Analítica</h3><p>Procesamiento masivo de datos para extraer patrones e insights que mejoran la toma de decisiones estratégicas.</p></div>
+    <div class="tech-card"><span class="tech-num">05</span><div class="icon">🔐</div><h3>Blockchain y Web3</h3><p>Registro distribuido e inmutable que garantiza transparencia en transacciones y contratos inteligentes.</p></div>
+    <div class="tech-card"><span class="tech-num">06</span><div class="icon">⚡</div><h3>Edge Computing</h3><p>Procesamiento de datos cerca de la fuente, reduciendo latencia en aplicaciones críticas.</p></div>
+    <div class="tech-card"><span class="tech-num">07</span><div class="icon">🥽</div><h3>Realidad Aumentada / Virtual</h3><p>Ambientes inmersivos para capacitación empresarial, diseño de productos y mantenimiento industrial.</p></div>
+    <div class="tech-card"><span class="tech-num">08</span><div class="icon">🤝</div><h3>Automatización Robótica (RPA)</h3><p>Bots de software que replican acciones humanas en procesos repetitivos, liberando talento para tareas de mayor valor.</p></div>
+    <div class="tech-card"><span class="tech-num">09</span><div class="icon">🌐</div><h3>Ciberseguridad con IA</h3><p>Sistemas inteligentes de detección de amenazas que identifican patrones anómalos en tiempo real.</p></div>
+    <div class="tech-card"><span class="tech-num">10</span><div class="icon">⚛️</div><h3>Computación Cuántica</h3><p>Promete resolver problemas de optimización, criptografía y simulación molecular inalcanzables para computadoras clásicas.</p></div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);margin-top:1.25rem;">Nota. Elaboración propia basada en World Economic Forum (2024). Top 10 Emerging Technologies of 2024. https://www.weforum.org/publications/top-10-emerging-technologies-2024/</p>
+</section>
+<hr class="divider">
+
+<section id="caracteristicas">
+  <span class="section-tag">Sección 03</span>
+  <h2>¿Qué <em>caracteriza</em> las tecnologías emergentes?</h2>
+  <p class="lead">Identificar los rasgos distintivos permite a las organizaciones evaluarlas y adoptarlas estratégicamente.</p>
+  <div class="char-list">
+    <div class="char-item"><div class="char-dot">🚀</div><div><h3>Novedad radical e innovación disruptiva</h3><p>Introducen principios o mecanismos fundamentalmente nuevos que redefinen paradigmas completos, sin limitarse a mejoras incrementales de lo existente.</p></div></div>
+    <div class="char-item"><div class="char-dot">📈</div><div><h3>Crecimiento exponencial y acelerado</h3><p>Su adopción sigue curvas de tipo exponencial. La Ley de Moore ilustra cómo la capacidad de procesamiento se ha duplicado aproximadamente cada dos años.</p></div></div>
+    <div class="char-item"><div class="char-dot">🌍</div><div><h3>Impacto transformador y transversal</h3><p>Afectan múltiples industrias y sectores simultáneamente. La IA tiene aplicaciones en salud, finanzas, educación y manufactura al mismo tiempo.</p></div></div>
+    <div class="char-item"><div class="char-dot">🔬</div><div><h3>Incertidumbre y riesgo asociado</h3><p>Al estar en etapas de maduración, presentan ambigüedad en sus resultados, implicaciones regulatorias y modelos de negocio definitivos.</p></div></div>
+    <div class="char-item"><div class="char-dot">🔄</div><div><h3>Convergencia tecnológica</h3><p>No operan en silos; se potencian mutuamente. La combinación de IoT, Big Data, IA y Edge Computing crea capacidades imposibles para cada tecnología por separado.</p></div></div>
+    <div class="char-item"><div class="char-dot">💡</div><div><h3>Democratización del acceso</h3><p>Con el tiempo, tecnologías exclusivas de grandes corporaciones se vuelven accesibles para pequeñas empresas e individuos gracias a la reducción de costos.</p></div></div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);margin-top:1.25rem;">Nota. Elaboración propia basada en Rotolo et al. (2015) y Gartner (2024).</p>
+</section>
+<hr class="divider">
+
+<section id="campos">
+  <span class="section-tag">Sección 04</span>
+  <h2>Campos que abarcan las <em>Tecnologías Emergentes</em></h2>
+  <p class="lead">Su alcance es transversal, llegando a transformar prácticamente todos los sectores de actividad humana.</p>
+  <div class="fields-grid">
+    <div class="field-card"><div class="fi">🎓</div><h3>Educación</h3><p>Plataformas adaptativas de aprendizaje, realidad virtual para simulaciones, IA para personalización del currículo y evaluación automatizada.</p></div>
+    <div class="field-card"><div class="fi">🏥</div><h3>Salud y Medicina</h3><p>Diagnóstico asistido por IA, telemedicina, cirugía robótica, genómica y medicina de precisión, wearables para monitoreo continuo.</p></div>
+    <div class="field-card"><div class="fi">🏢</div><h3>Negocios y Finanzas</h3><p>Fintech, criptomonedas, automatización de procesos financieros, análisis predictivo para mercados y gestión de riesgos con machine learning.</p></div>
+    <div class="field-card"><div class="fi">🏛️</div><h3>Gobierno y Sector Público</h3><p>Ciudades inteligentes, gestión de datos ciudadanos, transparencia mediante blockchain y servicios públicos digitales.</p></div>
+    <div class="field-card"><div class="fi">🏭</div><h3>Manufactura e Industria</h3><p>Industria 4.0, gemelos digitales, robótica colaborativa, mantenimiento predictivo e impresión 3D para producción personalizada.</p></div>
+    <div class="field-card"><div class="fi">🌱</div><h3>Medio Ambiente y Energía</h3><p>Redes eléctricas inteligentes, monitoreo ambiental con IoT, optimización del consumo energético con IA y agricultura de precisión.</p></div>
+  </div>
+  <p style="font-size:12px;color:var(--text3);margin-top:1.25rem;">Nota. Adaptado de Schwab, K. (2016). La cuarta revolución industrial. Debate; y OCDE (2023). https://doi.org/10.1787/b9e1deb3-es</p>
+</section>
+<hr class="divider">
+
+<section id="diferencias">
+  <span class="section-tag">Sección 05</span>
+  <h2>Diferencias entre conceptos <em>clave</em></h2>
+  <p class="lead">Aunque relacionados, estos términos tienen matices importantes que es necesario distinguir para un análisis riguroso.</p>
+  <div class="diff-grid">
+    <div class="diff-card"><span class="diff-label">Tipo 01</span><h3>Tecnologías Disruptivas</h3><p>Desplazan radicalmente tecnologías o modelos de negocio establecidos, redefiniendo por completo un mercado. No son mejoras, sino cambios de paradigma que vuelven obsoleto lo anterior.</p><div class="eg">Ejemplos: Netflix vs. videoclubes · Uber vs. taxis · Smartphone vs. cámara fotográfica</div></div>
+    <div class="diff-card"><span class="diff-label">Tipo 02</span><h3>Innovaciones Tecnológicas</h3><p>Mejoras significativas sobre tecnologías existentes, ya sean incrementales o radicales. No siempre desplazan lo existente; a veces lo complementan y evolucionan gradualmente.</p><div class="eg">Ejemplos: Mejoras en autonomía de baterías · Nuevas versiones de SO · Algoritmos más eficientes</div></div>
+    <div class="diff-card"><span class="diff-label">Tipo 03</span><h3>Tecnologías de Vanguardia</h3><p>Las más avanzadas dentro de su campo en un momento dado, aunque no necesariamente disruptivas. Representan el estado del arte y son usadas por organizaciones líderes.</p><div class="eg">Ejemplos: GPT-4o · Chips cuánticos de IBM · Modelos de difusión para imágenes</div></div>
+    <div class="diff-card"><span class="diff-label">Tipo 04</span><h3>Tecnologías Convergentes</h3><p>Se originan de la integración sinérgica de múltiples disciplinas que, al combinarse, generan capacidades nuevas superiores a la suma de sus partes individuales.</p><div class="eg">Ejemplos: NBIC (Nano-Bio-Info-Cogno) · IoT + IA + Cloud · Biosensores multimodales</div></div>
+  </div>
+  <div style="overflow-x:auto;margin-top:1.75rem;">
+    <table>
+      <thead><tr><th>Criterio</th><th>Disruptiva</th><th>Innovación</th><th>Vanguardia</th><th>Convergente</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--text3);">Impacto</td><td>Reemplaza mercados</td><td>Mejora gradual</td><td>Liderazgo técnico</td><td>Sinergia amplificada</td></tr>
+        <tr><td style="color:var(--text3);">Velocidad</td><td>Rápida transformación</td><td>Progresiva</td><td>Constante actualización</td><td>Variable</td></tr>
+        <tr><td style="color:var(--text3);">Origen</td><td>Nueva propuesta de valor</td><td>Mejora de lo existente</td><td>Frontera del conocimiento</td><td>Fusión de disciplinas</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:var(--text3);margin-top:1rem;">Nota. Elaboración propia basada en Christensen, C. M. (1997). The innovator's dilemma. Harvard Business Review Press; y Roco, M. C., & Bainbridge, W. S. (2003). Converging technologies. Springer.</p>
+</section>
+<hr class="divider">
+
+<section id="ensayo">
+  <span class="section-tag">Sección 06</span>
+  <h2>Ensayo <em>Argumentativo</em></h2>
+  <p class="lead">Aspectos a favor y en contra del uso de tecnologías emergentes en las organizaciones.</p>
+  <div class="essay-wrap">
+    <div class="essay-title">El dilema tecnológico en las organizaciones: entre la promesa y el riesgo</div>
+    <div class="essay-meta">Ensayo argumentativo · Tecnologías Emergentes TIC · Norma APA 7.ª edición</div>
+    <p>La adopción de tecnologías emergentes en el entorno organizacional contemporáneo representa uno de los debates más relevantes en la gestión empresarial del siglo XXI. Lejos de ser una decisión puramente técnica, la incorporación de herramientas como la inteligencia artificial, el Internet de las Cosas o la automatización robótica implica una transformación profunda en los modelos operativos, las estructuras laborales y las propuestas de valor de las organizaciones.</p>
+    <div class="pros-cons">
+      <div class="pros-box"><h4>A favor</h4><ul><li>Incremento en productividad y eficiencia operativa</li><li>Reducción de errores humanos en procesos repetitivos</li><li>Mejora en la experiencia del cliente y personalización</li><li>Generación de ventajas competitivas sostenibles</li><li>Acceso a análisis de datos en tiempo real</li></ul></div>
+      <div class="cons-box"><h4>En contra</h4><ul><li>Altos costos de implementación y curva de aprendizaje</li><li>Desplazamiento de empleos y resistencia al cambio</li><li>Riesgos de ciberseguridad y privacidad de datos</li><li>Dependencia tecnológica y fragilidad sistémica</li><li>Brecha digital entre organizaciones de diferente tamaño</li></ul></div>
+    </div>
+    <p>Desde una perspectiva favorable, Brynjolfsson y McAfee (2014) argumentan que las tecnologías digitales constituyen la segunda era de las máquinas, donde la automatización inteligente no solo aumenta la productividad, sino que libera el potencial creativo humano hacia actividades de mayor valor agregado. En contextos organizacionales colombianos, el MinTIC (2022) ha documentado cómo la adopción digital en pymes puede incrementar sus ingresos entre un 20 % y un 30 % en el mediano plazo.</p>
+    <p>Sin embargo, la contraparte de este optimismo tecnológico radica en las profundas implicaciones sociales y éticas de una adopción acrítica. Autores como Zuboff (2019) advierten sobre el capitalismo de vigilancia como subproducto de la acumulación masiva de datos, mientras que el Foro Económico Mundial proyecta que para 2027, la automatización podría desplazar 85 millones de empleos globalmente, aunque simultáneamente crearía 97 millones nuevos.</p>
+    <p>En conclusión, el debate no debe plantearse en términos dicotómicos de adoptar o rechazar las tecnologías emergentes, sino en cómo diseñar estrategias de implementación responsable que maximicen los beneficios organizacionales mientras se gestionan activamente los riesgos éticos, laborales y de seguridad. Las organizaciones que logren este equilibrio no solo serán más competitivas, sino también más sostenibles y legítimas ante la sociedad.</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:1.75rem;border-top:1px solid var(--border);padding-top:1rem;">Brynjolfsson, E., & McAfee, A. (2014). The second machine age. W. W. Norton & Company. · MinTIC (2022). Informe de adopción digital en Mipymes colombianas. https://www.mintic.gov.co · Zuboff, S. (2019). The age of surveillance capitalism. PublicAffairs. · World Economic Forum. (2023). Future of jobs report 2023. https://www.weforum.org</p>
+  </div>
+</section>
+<hr class="divider">
+
+<section id="caso">
+  <span class="section-tag">Sección 07</span>
+  <h2>Estudio de Caso de <em>Éxito</em></h2>
+  <p class="lead">Análisis de implementación real de tecnologías emergentes con resultados cuantificables.</p>
+  <div class="case-wrap">
+    <div class="case-badge">Caso real documentado</div>
+    <h3>Bancolombia: Transformación Digital con IA y Big Data</h3>
+    <div class="sub">Colombia · Sector Financiero · 2020–2024</div>
+    <div class="case-stats">
+      <div class="case-stat"><div class="num">+40%</div><div class="lbl">Reducción en tiempo de aprobación de créditos</div></div>
+      <div class="case-stat"><div class="num">12M</div><div class="lbl">Clientes atendidos por canales digitales</div></div>
+      <div class="case-stat"><div class="num">98%</div><div class="lbl">Detección de fraudes en tiempo real</div></div>
+    </div>
+    <div class="case-body">
+      <p><strong>Contexto y desafío:</strong> Bancolombia, el banco más grande de Colombia, enfrentaba el reto de modernizar sus operaciones para atender a millones de clientes en un entorno post-pandemia donde la digitalización se aceleró exponencialmente.</p>
+      <p><strong>Tecnologías implementadas:</strong> El banco adoptó plataformas de Big Data y analítica avanzada para procesar millones de transacciones diarias, integró modelos de machine learning para evaluación de riesgo crediticio en tiempo real, y desplegó asistentes conversacionales capaces de resolver el 70 % de consultas sin intervención humana.</p>
+      <p><strong>Resultados y lecciones:</strong> Se redujo en un 40 % el tiempo de aprobación de créditos, se logró una tasa de detección de fraudes cercana al 98 % en tiempo real y se incrementó la satisfacción del cliente en 15 puntos NPS. La clave del éxito radicó en un enfoque humano-centrado: la tecnología potenció a los asesores con información contextual en tiempo real.</p>
+    </div>
+    <p style="font-size:11px;color:var(--text3);margin-top:1.5rem;border-top:1px solid var(--border);padding-top:1rem;">Bancolombia (2023). Informe de gestión y sostenibilidad 2023. https://www.grupobancolombia.com · IDC Colombia (2022). Transformación digital en el sector financiero latinoamericano.</p>
+  </div>
+</section>
+<hr class="divider">
+
+<section id="quiz">
+  <span class="section-tag">Sección 08</span>
+  <h2>Quiz <em>Interactivo</em></h2>
+  <p class="lead">Pon a prueba tus conocimientos sobre tecnologías emergentes.</p>
+  <div class="quiz-wrap">
+    <div class="quiz-header">
+      <h3>Tecnologías Emergentes TIC</h3>
+      <span class="quiz-progress" id="qprogress">Pregunta 1 de 5</span>
+    </div>
+    <div class="quiz-body" id="quiz-body">
+      <div class="quiz-q" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div class="quiz-feedback" id="quiz-fb"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQ()">Siguiente pregunta →</button>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<section id="referencias">
+  <span class="section-tag">Sección 09</span>
+  <h2><em>Referencias</em> Bibliográficas</h2>
+  <p class="lead">Fuentes académicas y profesionales utilizadas bajo norma APA 7.ª edición.</p>
+  <div class="refs-list">
+    <div class="ref-item">Bancolombia. (2023). <em>Informe de gestión y sostenibilidad 2023</em>. Grupo Bancolombia. https://www.grupobancolombia.com/wps/portal/acerca-de/informacion-corporativa/informe-de-gestion<span>Reporte corporativo · Caso de éxito · Sector financiero colombiano</span></div>
+    <div class="ref-item">Brynjolfsson, E., & McAfee, A. (2014). <em>The second machine age</em>. W. W. Norton & Company.<span>Libro · IA y trabajo · Economía digital</span></div>
+    <div class="ref-item">Christensen, C. M. (1997). <em>The innovator's dilemma</em>. Harvard Business Review Press.<span>Libro clásico · Disrupción tecnológica · Estrategia empresarial</span></div>
+    <div class="ref-item">Gartner, Inc. (2024). <em>Gartner Hype Cycle research methodology</em>. https://www.gartner.com/en/research/methodologies/gartner-hype-cycle<span>Metodología · Ciclo de adopción tecnológica</span></div>
+    <div class="ref-item">Ministerio de las Tecnologías de la Información y las Comunicaciones [MinTIC]. (2022). <em>Informe de adopción digital en Mipymes colombianas</em>. Gobierno de Colombia. https://www.mintic.gov.co<span>Informe gubernamental · Digitalización · Colombia</span></div>
+    <div class="ref-item">OCDE. (2023). <em>Technology and innovation outlook 2023</em>. OECD Publishing. https://doi.org/10.1787/b9e1deb3-en<span>Informe internacional · Perspectiva macroeconómica · Innovación</span></div>
+    <div class="ref-item">Roco, M. C., & Bainbridge, W. S. (Eds.). (2003). <em>Converging technologies for improving human performance</em>. Springer. https://doi.org/10.1007/978-94-017-0359-8<span>Libro · Tecnologías convergentes NBIC</span></div>
+    <div class="ref-item">Rotolo, D., Hicks, D., & Martin, B. R. (2015). What is an emerging technology? <em>Research Policy, 44</em>(10), 1827–1843. https://doi.org/10.1016/j.respol.2015.06.006<span>Artículo científico · Scopus Q1</span></div>
+    <div class="ref-item">Schwab, K. (2016). <em>La cuarta revolución industrial</em>. Debate.<span>Libro · Industria 4.0</span></div>
+    <div class="ref-item">World Economic Forum. (2023). <em>Future of jobs report 2023</em>. https://www.weforum.org/publications/the-future-of-jobs-report-2023/<span>Informe · Empleo y automatización · Proyecciones 2027</span></div>
+    <div class="ref-item">World Economic Forum. (2024). <em>Top 10 emerging technologies of 2024</em>. https://www.weforum.org/publications/top-10-emerging-technologies-2024/<span>Informe · Ranking tecnológico anual</span></div>
+    <div class="ref-item">Zuboff, S. (2019). <em>The age of surveillance capitalism</em>. PublicAffairs.<span>Libro · Ética digital · Capitalismo de vigilancia</span></div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <div class="nav-logo" style="margin-bottom:.3rem;">TecnoFuturo</div>
+    <p>Blog académico colaborativo · Actividad 4 · 10% del segundo corte · UMNG 2026</p>
+  </div>
+  <div style="text-align:right;">
+    <p>Todas las citas bajo norma APA 7.ª edición</p>
+    <p style="margin-top:3px;">Fundamentos de TIC · Segundo Corte 30%</p>
+  </div>
+</footer>
+
+<script>
+var questions=[
+  {q:"Según Rotolo et al. (2015), ¿cuántos atributos clave caracterizan a las tecnologías emergentes?",opts:["3 atributos","5 atributos","7 atributos","10 atributos"],ans:1,exp:"Rotolo identifica 5 atributos: novedad radical, crecimiento rápido, coherencia, impacto prominente e incertidumbre."},
+  {q:"¿Cuál de los siguientes es un ejemplo de tecnología disruptiva según Christensen?",opts:["Mejora en la duración de batería de smartphones","Netflix desplazando el mercado de videoclubes","Nuevas versiones de sistemas operativos","Procesadores más rápidos"],ans:1,exp:"Netflix transformó radicalmente el modelo de distribución de contenido, desplazando por completo al videoclub. Eso es disrupción."},
+  {q:"En la Industria 4.0, ¿qué tecnología combina sensores físicos con análisis de datos en la nube?",opts:["Realidad Aumentada (AR)","Blockchain","Internet de las Cosas (IoT)","Computación Cuántica"],ans:2,exp:"IoT conecta dispositivos físicos con capacidades de procesamiento digital, siendo un pilar de la Industria 4.0."},
+  {q:"¿Qué concepto describe la combinación de Nanotecnología, Biotecnología, Informática y Ciencias Cognitivas?",opts:["Tecnologías disruptivas","Tecnologías convergentes NBIC","Innovaciones incrementales","Tecnologías de vanguardia"],ans:1,exp:"Las tecnologías convergentes NBIC fueron descritas por Roco y Bainbridge (2003) como la fusión sinérgica de estas cuatro disciplinas."},
+  {q:"¿Cuál es el banco colombiano que implementó IA y Big Data logrando reducir en 40% el tiempo de aprobación de créditos?",opts:["Banco de Bogotá","Davivienda","Bancolombia","BBVA Colombia"],ans:2,exp:"Bancolombia lideró la transformación digital en el sector financiero colombiano, documentado en su Informe de Gestión 2023."}
+];
+var current=0,score=0,answered=false;
+function renderQ(){
+  var q=questions[current];
+  document.getElementById('qprogress').textContent='Pregunta '+(current+1)+' de '+questions.length;
+  document.getElementById('quiz-q').textContent=q.q;
+  document.getElementById('quiz-fb').textContent='';
+  document.getElementById('quiz-next').style.display='none';
+  answered=false;
+  var opts=document.getElementById('quiz-opts');
+  opts.innerHTML='';
+  q.opts.forEach(function(o,i){
+    var btn=document.createElement('button');
+    btn.className='quiz-opt';
+    btn.textContent=o;
+    btn.onclick=function(){selectOpt(i,btn);};
+    opts.appendChild(btn);
+  });
+}
+function selectOpt(i,btn){
+  if(answered)return;
+  answered=true;
+  var q=questions[current];
+  var btns=document.querySelectorAll('.quiz-opt');
+  btns.forEach(function(b){b.disabled=true;});
+  var fb=document.getElementById('quiz-fb');
+  if(i===q.ans){btn.classList.add('correct');score++;fb.textContent='✓ '+q.exp;fb.style.color='#166534';}
+  else{btn.classList.add('wrong');btns[q.ans].classList.add('correct');fb.textContent='✗ '+q.exp;fb.style.color='#991b1b';}
+  if(current<questions.length-1){document.getElementById('quiz-next').style.display='inline-block';}
+  else{setTimeout(showScore,1600);}
+}
+function nextQ(){current++;renderQ();}
+function showScore(){
+  var pct=Math.round((score/questions.length)*100);
+  var msg=pct>=80?'¡Excelente! Estás listo para la sustentación.':pct>=60?'Buen desempeño. Repasa las secciones marcadas.':'Revisa el contenido del blog antes de la sustentación.';
+  document.getElementById('quiz-body').innerHTML='<div class="quiz-score"><div class="score-num">'+score+'/'+questions.length+'</div><div style="font-size:1rem;color:var(--text2);margin:.5rem 0 1.25rem;">'+pct+'% de respuestas correctas</div><div style="font-size:14px;color:var(--text3);max-width:300px;margin:0 auto 2rem;">'+msg+'</div><button class="btn-primary" onclick="restartQuiz()">↺ Intentar de nuevo</button></div>';
+}
+function restartQuiz(){
+  current=0;score=0;answered=false;
+  document.getElementById('quiz-body').innerHTML='<div class="quiz-q" id="quiz-q"></div><div class="quiz-opts" id="quiz-opts"></div><div class="quiz-feedback" id="quiz-fb"></div><button class="quiz-next" id="quiz-next" onclick="nextQ()">Siguiente pregunta →</button>';
+  renderQ();
+}
+renderQ();
+</script>
+</body>
+</html>
